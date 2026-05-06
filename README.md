@@ -27,7 +27,7 @@ Daily long-only on the ~2,300-ticker KOSPI + KOSDAQ universe. The entry filter s
 - **Look-ahead control.** Every entry feature is constructed via `shift(1)` and depends only on data from prior days. The single forward shift in the codebase produces `NextOpen` — the realised exit price — and is never read by the entry filter or the score. A static AST scan in `tests/test_no_lookahead.py` fails CI if any future commit introduces a forward shift on a feature column.
 - **Survivorship.** The universe loader flags any ticker whose data ends 30+ calendar days before the universe-wide last bar. Such rows pass the entry filter even when `NextOpen` is missing and have their return forced to -1.0. Delistings cost 100%, not nothing.
 - **IS / OOS split.** The split date is `2025-02-01`, hard-coded. IS covers 35.9 months including the late-2022 selloff and the 2024 sideways grind; OOS is 14.8 months of fully out-of-sample evaluation. No model selection conditioned on OOS data.
-- **Reproduction.** `pytest tests/test_metrics.py::test_canonical_metrics_match_targets` runs the full backtest and asserts Sharpe 2.53 / 2.70 / 2.10 within ±0.05. Any commit that breaks the headline numbers fails CI.
+- **Reproduction.** `pytest tests/test_metrics.py::test_canonical_metrics_match_targets` runs the full backtest and asserts Sharpe 2.53 / 2.70 / 2.10 within ±0.05. The test is run locally before each release and is the gate on the headline numbers; CI runs the rest of the suite (look-ahead, signal-filter, allocator, metrics-without-data) but skips this one because the universe pickle is too large to commit.
 
 Full methodology in [docs/methodology.md](docs/methodology.md).
 

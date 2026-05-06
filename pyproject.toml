@@ -23,7 +23,7 @@ dependencies = [
     "pyyaml>=6.0,<7.0",
     "python-dotenv>=1.0,<2.0",
     "pykrx>=1.0,<2.0",
-    "FinanceDataReader>=0.9,<0.10",
+    "finance-datareader>=0.9,<1.0",
     "requests>=2.31,<3.0",
     "matplotlib>=3.7,<4.0",
 ]

@@ -127,7 +127,7 @@ in a metrics dump.
 | File | Tests | What it pins |
 |---|---:|---|
 | [`tests/test_no_lookahead.py`](../tests/test_no_lookahead.py) | 4 | Feature engineering uses `shift(1)` for inputs and `shift(-1)` only for `NextOpen`. Includes a static AST scan that fails CI if any future commit introduces a forward shift on a feature column. |
-| [`tests/test_metrics.py`](../tests/test_metrics.py) | 6 | Calendar-day annualisation convention. `test_canonical_metrics_match_targets` runs the full canonical backtest end-to-end and asserts Sharpe = 2.53 / 2.70 / 2.10 (full / IS / OOS) within ±0.05. This is the centrepiece test — any change that breaks the README headline figures fails CI. |
+| [`tests/test_metrics.py`](../tests/test_metrics.py) | 6 | Calendar-day annualisation convention. `test_canonical_metrics_match_targets` runs the full canonical backtest end-to-end and asserts Sharpe = 2.53 / 2.70 / 2.10 (full / IS / OOS) within ±0.05. This is the centrepiece test — run locally before each release; skipped on CI because the universe pickle (~180 MB) is gitignored. |
 | [`tests/test_signal_filter.py`](../tests/test_signal_filter.py) | 9 | `filter_mask` boundary cases: gap range inclusivity, Mom20 cutoff, min-price filter, min-trading-value filter, delist pass-through, fallback exemption. |
 | [`tests/test_allocator.py`](../tests/test_allocator.py) | 10 | Bucket allocation arithmetic, equal-weight sizing under `max_weight` cap, integer-shares, zero-share skipping, intent metadata. |
 
