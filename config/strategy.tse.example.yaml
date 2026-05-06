@@ -1,0 +1,60 @@
+# kr-equity-mean-reversion — Tokyo Stock Exchange (JP) prototype config
+#
+# Status: PROTOTYPE. Demonstrates the data layer and strategy engine are
+# market-agnostic. Production deployment is KR-only in v0.1.0.
+# See docs/cross_market.md for the methodology and known caveats.
+
+universe:
+  market: JP
+  exclude_suffixes: []
+  exclude_keywords: []
+  min_history_rows: 70
+
+scoring:
+  variant: gap_only                       # JP-tuned: gap-only outperformed gap_mom in IS+OOS
+
+execution:
+  cost_roundtrip: 0.0020                  # 20 bps RT (JP retail fees + spread)
+  hold_period_days: 1
+
+allocation:
+  initial_capital_krw: 10_000_000         # ¥10M (treated as numeric capital — currency label is informational)
+  spillover: false                        # single-tier for JP prototype
+  bucket_caps_krw:
+    small:  10_000_000_000                # effectively no cap (one bucket)
+    medium: 0
+
+tiers:
+  small:
+    gap_min: -0.15
+    gap_max: -0.02
+    momentum_max: 0.0
+    prev_volume_ratio_max: 2.0
+    min_price: 0
+    min_prev_trading_value: 0
+    intraday_stop: 0.0
+    fallback_enabled: false
+    max_positions: 5
+    max_position_weight: 0.5
+  medium:
+    gap_min: -0.10
+    gap_max: -0.04
+    momentum_max: -0.05
+    prev_volume_ratio_max: 2.0
+    min_price: 0
+    min_prev_trading_value: 0
+    intraday_stop: 0.0
+    fallback_enabled: false
+    max_positions: 5
+    max_position_weight: 0.5
+  large:
+    gap_min: -0.10
+    gap_max: -0.03
+    momentum_max: -0.10
+    prev_volume_ratio_max: 2.0
+    min_price: 0
+    min_prev_trading_value: 0
+    intraday_stop: 0.0
+    fallback_enabled: false
+    max_positions: 5
+    max_position_weight: 0.5

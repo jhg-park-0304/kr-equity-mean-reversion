@@ -1,0 +1,67 @@
+# kr-equity-mean-reversion — example strategy config
+#
+# Copy to `config/strategy.yaml` and edit for production runs.
+# `config/strategy.yaml` is gitignored; this `.example.yaml` is the only
+# committed config file. The published headline metrics in README come
+# from running with this exact configuration.
+#
+# Reproduce: python scripts/backtest_tiered.py --config config/strategy.example.yaml
+
+universe:
+  market: KR                              # KR | JP (experimental, see strategy.tse.example.yaml)
+  exclude_suffixes: ['우', '우B']         # preferred shares
+  exclude_keywords: ['SPAC', '스팩', 'ETN', '리츠', '인프라']
+  min_history_rows: 70                    # drop tickers with < N daily bars
+
+scoring:
+  variant: gap_mom                        # gap_mom | gap_only | gap_tv | gap_mom_tv | mom_only | tv_only
+
+execution:
+  cost_roundtrip: 0.0035                  # 35 bps RT (commission + tax + slippage)
+  hold_period_days: 1                     # overnight strategy
+
+allocation:
+  initial_capital_krw: 100_000_000        # ₩100M — canonical CV tier
+  spillover: true                         # route unused medium/large capital back to small rank-6+
+  bucket_caps_krw:
+    small:  100_000_000                   # first ₩1억
+    medium: 500_000_000                   # next ₩5억 (so large kicks in at ₩6억+)
+
+# Per-tier filters. The tiered backtest applies these per bucket; ticker
+# selection is exclusive across tiers within a single day.
+tiers:
+  small:
+    gap_min: -0.15
+    gap_max: -0.03
+    momentum_max: 0.0                     # Mom20 ≤ 0
+    prev_volume_ratio_max: 2.0
+    min_price: 500                        # penny-stock cut
+    min_prev_trading_value: 0
+    intraday_stop: 0.02                   # close-stop at -2% from open
+    fallback_enabled: true                # use loose Mom20 on signal-empty days
+    max_positions: 5
+    max_position_weight: 0.5
+
+  medium:
+    gap_min: -0.10
+    gap_max: -0.04
+    momentum_max: -0.05                   # Mom20 ≤ -5% (deeper drawdowns)
+    prev_volume_ratio_max: 2.0
+    min_price: 0
+    min_prev_trading_value: 30_000_000_000  # 300억 — liquid only
+    intraday_stop: 0.0
+    fallback_enabled: false
+    max_positions: 5
+    max_position_weight: 0.5
+
+  large:
+    gap_min: -0.10
+    gap_max: -0.03
+    momentum_max: -0.10                   # Mom20 ≤ -10% (strong downtrend rebound)
+    prev_volume_ratio_max: 2.0
+    min_price: 0
+    min_prev_trading_value: 30_000_000_000
+    intraday_stop: 0.0
+    fallback_enabled: false
+    max_positions: 5
+    max_position_weight: 0.5

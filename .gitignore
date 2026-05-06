@@ -1,0 +1,57 @@
+# Secrets — never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+config/strategy.yaml
+config/strategy.*.yaml
+!config/strategy.example.yaml
+!config/strategy.tse.example.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data — regenerable, large, possibly PII
+data/
+!data/.gitkeep
+*.pkl
+*.parquet
+*.feather
+*.ckpt
+logs/
+*.log
+
+# Local backtest outputs (the canonical_*.{json,csv,png} in results/ ARE tracked)
+results/local/
+results/tmp/
+results/equity_*.csv
+results/trades_*.csv
+results/skipped_*.csv
+results/live/
